@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b192c" />
+  <title>MounjaroTrack — Diario Terapeutico Personale</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0b192c; --surface: #132742; --surface2: #1c385c;
+      --text: #f8fafc; --muted: #93c5fd; --accent: #38bdf8;
+      --gold: #fbbf24; --success: #34d399; --danger: #fb7185;
+      --border: rgba(56, 189, 248, 0.24);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0b192c 0%, #0f223d 100%);
+      color: var(--text); padding-bottom: 84px; line-height: 1.45;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(11, 25, 44, 0.96);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { font-weight: 800; font-size: 1.08rem; }
+    .brand span { color: var(--accent); }
+    .sub-brand { display: block; font-size: 0.72rem; color: var(--gold); font-weight: 600; }
+    .badge-pt {
+      background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--success); border-radius: 10px; padding: 6px 10px; font-size: 0.74rem; font-weight: 700;
+    }
+    main { padding: 14px; max-width: 680px; margin: 0 auto; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 15px; margin-bottom: 13px;
+    }
+    h2 { margin: 0 0 6px; font-size: 1.08rem; }
+    p.sub { margin: 0 0 12px; color: #cbd5e1; font-size: 0.83rem; }
+    label { display: block; font-size: 0.77rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    select, input[type="number"], input[type="text"], input[type="date"], textarea {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; font-size: 0.92rem; font-family: inherit; margin-bottom: 10px;
+    }
+    textarea { min-height: 64px; resize: vertical; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; }
+    .kpi-lbl { font-size: 0.73rem; color: #94a3b8; font-weight: 600; }
+    .kpi-val { font-size: 1.08rem; font-weight: 800; color: var(--gold); margin-top: 2px; }
+    .btn-primary {
+      width: 100%; padding: 13px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--success));
+      color: #081526; font-weight: 800; font-size: 0.94rem; cursor: pointer; margin-bottom: 8px;
+    }
+    .btn-gold {
+      width: 100%; padding: 12px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #1c1003; font-weight: 800; font-size: 0.92rem; cursor: pointer; margin-bottom: 8px;
+    }
+    .btn-sm {
+      background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 6px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-sm.done { background: rgba(52, 211, 153, 0.18); border-color: var(--success); color: var(--success); }
+    .dose-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 8px; font-size: 0.84rem;
+    }
+    .dose-row.completed { border-color: rgba(52, 211, 153, 0.45); opacity: 0.88; }
+    .dose-title { font-weight: 800; color: #fff; }
+    .dose-meta { font-size: 0.75rem; color: #94a3b8; margin-top: 2px; }
+    .pill-25 { background: rgba(56, 189, 248, 0.16); color: var(--accent); padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; }
+    .pill-50 { background: rgba(251, 191, 36, 0.16); color: var(--gold); padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; }
+    .rx-card {
+      background: var(--bg); border-left: 4px solid var(--gold); border-radius: 12px;
+      padding: 11px 13px; margin-bottom: 9px; font-size: 0.84rem;
+    }
+    .rx-card.done { border-left-color: var(--success); opacity: 0.8; }
+    .rx-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+    .rx-card.done .rx-head { color: var(--success); }
+    canvas#weight-chart { width: 100%; height: 110px; display: block; background: var(--bg); border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; }
+    .log-item {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
+      padding: 9px 12px; margin-bottom: 7px; font-size: 0.83rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .warn-note {
+      font-size: 0.75rem; color: #94a3b8; background: rgba(15, 34, 61, 0.8);
+      border-radius: 10px; padding: 9px 11px; margin-top: 8px;
+    }
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(11, 25, 44, 0.98); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 4px;
+    }
+    .nav-btn {
+      background: none; border: none; color: #7dd3fc; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 700; cursor: pointer; padding: 4px;
+    }
+    .nav-btn .ico { font-size: 1.2rem; }
+    .nav-btn.active { color: var(--gold); }
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      header, nav.bottom-nav, .no-print { display: none !important; }
+      .tab-panel { display: block !important; }
+      .card { background: #fff; border: 1px solid #cbd5e1; color: #000; page-break-inside: avoid; }
+      .kpi, .dose-row, .rx-card, .log-item { background: #f8fafc; color: #000; border-color: #cbd5e1; }
+      .kpi-val, .rx-head { color: #0f172a; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">💉 Mounjaro<span>Track</span></div>
+      <span class="sub-brand">Piano Terapeutico AIFA 100 • 14/12/2026 – 30/05/2027</span>
+    </div>
+    <div class="badge-pt" id="hdr-progress">0 / 24 Dosi</div>
+  </header>
+
+  <main>
+    <!-- TAB 1: INIEZIONI & ROTAZIONE SEDI -->
+    <section id="tab-doses" class="tab-panel active">
+      <div class="card">
+        <h2>💉 Diario Somministrazioni (Venerdì)</h2>
+        <p class="sub">Registra ogni iniezione settimanale e ruota la sede per proteggere la cute.</p>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-lbl">Prossima Dose</div><div class="kpi-val" id="kpi-next-dose">--</div></div>
+          <div class="kpi"><div class="kpi-lbl">Sede Consigliata</div><div class="kpi-val" id="kpi-next-site">Addome Sx</div></div>
+        </div>
+
+        <div class="no-print" style="margin-bottom:10px;">
+          <label>Seleziona sede per la prossima registrazione:</label>
+          <select id="site-select">
+            <option value="Addome Sinistro">Addome Sinistro (a ≥5 cm dall'ombelico)</option>
+            <option value="Addome Destro">Addome Destro (a ≥5 cm dall'ombelico)</option>
+            <option value="Coscia Sinistra">Coscia Sinistra (parte anteriore/esterna)</option>
+            <option value="Coscia Destra">Coscia Destra (parte anteriore/esterna)</option>
+            <option value="Braccio Sinistro">Braccio Sinistro (parte posteriore)</option>
+            <option value="Braccio Destro">Braccio Destro (parte posteriore)</option>
+          </select>
+        </div>
+
+        <div id="doses-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PESO, GIROVITA & TOLLERABILITÀ -->
+    <section id="tab-weight" class="tab-panel">
+      <div class="card">
+        <h2>⚖️ Monitoraggio Peso, Vita & Sintomi</h2>
+        <p class="sub">Riferimento visita 14/12/2026: <strong>126,0 kg</strong> (Altezza 187 cm • BMI 36,1). Pesati una volta a settimana al mattino.</p>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-lbl">Ultimo Peso</div><div class="kpi-val" id="kpi-cur-w">126,0 kg</div></div>
+          <div class="kpi"><div class="kpi-lbl">Variazione dal 14/12</div><div class="kpi-val" id="kpi-diff-w">0,0 kg</div></div>
+        </div>
+
+        <canvas id="weight-chart" width="600" height="120"></canvas>
+
+        <div class="no-print">
+          <div class="row3">
+            <div>
+              <label>Data</label>
+              <input id="w-date" type="date" />
+            </div>
+            <div>
+              <label>Peso (kg)</label>
+              <input id="w-val" type="number" step="0.1" placeholder="Es. 124.5" />
+            </div>
+            <div>
+              <label>Vita (cm)</label>
+              <input id="w-waist" type="number" placeholder="Es. 118" />
+            </div>
+          </div>
+
+          <label>Tollerabilità / Sintomi GI / Glicemia (opzionale)</label>
+          <input id="w-note" type="text" placeholder="Es. Buona tolleranza, sazietà regolare, glicemia digiuno 112..." />
+
+          <button class="btn-primary" onclick="addWeightEntry()">💾 Salva Misurazione Settimanale</button>
+        </div>
+
+        <div id="weight-history" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RICETTE DOTT.SSA CANTONE & REPORT VISITA -->
+    <section id="tab-rx" class="tab-panel">
+      <div class="card">
+        <h2>📋 Scadenzario Ricette & Piano Terapeutico</h2>
+        <p class="sub">Richieste al MMG <strong>Dott.ssa Alessandra Cantone</strong> (Esenzione <strong>013</strong> • Nota AIFA <strong>100</strong> • Canale <strong>DPC</strong>).</p>
+
+        <button class="btn-gold no-print" onclick="copyRxCodes()">📋 Copia Codici Ricetta Mounjaro 5 mg (AIC 050357514)</button>
+
+        <div id="rx-list"></div>
+
+        <div style="margin-top:14px;" class="no-print">
+          <button class="btn-primary" onclick="window.print()">🖨️ Stampa / Salva PDF Report per Visita Diabetologica</button>
+        </div>
+
+        <div class="warn-note">
+          <strong>Promemoria Clinico:</strong> Questo diario è uno strumento personale di organizzazione. In caso di nausea/vomito persistente o dolore addominale intenso e continuo, contatta subito la <strong>Dott.ssa Sara Finocchiaro</strong> o il medico curante.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('doses', this)"><span class="ico">💉</span>Iniezioni</button>
+    <button class="nav-btn" onclick="switchTab('weight', this)"><span class="ico">⚖️</span>Peso & Vita</button>
+    <button class="nav-btn" onclick="switchTab('rx', this)"><span class="ico">📋</span>Ricette & PT</button>
+  </nav>
+
+  <script>
+    const START_WEIGHT = 126.0;
+    const SITES = ["Addome Sinistro", "Addome Destro", "Coscia Sinistra", "Coscia Destra", "Braccio Sinistro", "Braccio Destro"];
+
+    const SCHEDULE_24 = [
+      { n: 1, date: "18/12/2026", dose: "2,5 mg", pen: "Penna 1 (2,5 mg) • Dose 1/4", defaultDone: true, defaultSite: "Addome Sinistro" },
+      { n: 2, date: "25/12/2026", dose: "2,5 mg", pen: "Penna 1 (2,5 mg) • Dose 2/4" },
+      { n: 3, date: "01/01/2027", dose: "2,5 mg", pen: "Penna 1 (2,5 mg) • Dose 3/4" },
+      { n: 4, date: "08/01/2027", dose: "2,5 mg", pen: "Penna 1 (2,5 mg) • Dose 4/4 (Ultima 2,5 mg)" },
+      { n: 5, date: "15/01/2027", dose: "5 mg", pen: "Penna 1 (5 mg) • Dose 1/4" },
+      { n: 6, date: "22/01/2027", dose: "5 mg", pen: "Penna 1 (5 mg) • Dose 2/4" },
+      { n: 7, date: "29/01/2027", dose: "5 mg", pen: "Penna 1 (5 mg) • Dose 3/4" },
+      { n: 8, date: "05/02/2027", dose: "5 mg", pen: "Penna 1 (5 mg) • Dose 4/4" },
+      { n: 9, date: "12/02/2027", dose: "5 mg", pen: "Penna 2 (5 mg) • Dose 1/4" },
+      { n: 10, date: "19/02/2027", dose: "5 mg", pen: "Penna 2 (5 mg) • Dose 2/4" },
+      { n: 11, date: "26/02/2027", dose: "5 mg", pen: "Penna 2 (5 mg) • Dose 3/4" },
+      { n: 12, date: "05/03/2027", dose: "5 mg", pen: "Penna 2 (5 mg) • Dose 4/4" },
+      { n: 13, date: "12/03/2027", dose: "5 mg", pen: "Penna 3 (5 mg) • Dose 1/4" },
+      { n: 14, date: "19/03/2027", dose: "5 mg", pen: "Penna 3 (5 mg) • Dose 2/4" },
+      { n: 15, date: "26/03/2027", dose: "5 mg", pen: "Penna 3 (5 mg) • Dose 3/4" },
+      { n: 16, date: "02/04/2027", dose: "5 mg", pen: "Penna 3 (5 mg) • Dose 4/4" },
+      { n: 17, date: "09/04/2027", dose: "5 mg", pen: "Penna 4 (5 mg) • Dose 1/4" },
+      { n: 18, date: "16/04/2027", dose: "5 mg", pen: "Penna 4 (5 mg) • Dose 2/4" },
+      { n: 19, date: "23/04/2027", dose: "5 mg", pen: "Penna 4 (5 mg) • Dose 3/4" },
+      { n: 20, date: "30/04/2027", dose: "5 mg", pen: "Penna 4 (5 mg) • Dose 4/4" },
+      { n: 21, date: "07/05/2027", dose: "5 mg", pen: "Penna 5 (5 mg) • Dose 1/4" },
+      { n: 22, date: "14/05/2027", dose: "5 mg", pen: "Penna 5 (5 mg) • Dose 2/4" },
+      { n: 23, date: "21/05/2027", dose: "5 mg", pen: "Penna 5 (5 mg) • Dose 3/4" },
+      { n: 24, date: "28/05/2027", dose: "5 mg", pen: "Penna 5 (5 mg) • Dose 4/4 (Fine PT 30/05)" }
+    ];
+
+    const RX_DATES = [
+      { id: "rx0", date: "15/12/2026", title: "1ª Ricetta: Mounjaro 2,5 mg (AIC 050357490)", note: "Già ritirata e avviata il 18/12/2026.", defaultDone: true },
+      { id: "rx1", date: "Lunedì 11/01/2027", title: "2ª Ricetta: 1ª Penna da 5 mg (AIC 050357514)", note: "Allegare referto Dott.ssa Finocchiaro del 14/12/2026 per passaggio da 2,5 mg a 5 mg. Inizio 15/01/2027." },
+      { id: "rx2", date: "Lunedì 08/02/2027", title: "3ª Ricetta: 2ª Penna da 5 mg (AIC 050357514)", note: "Esenzione 013 • Nota AIFA 100 • Canale DPC. Inizio 12/02/2027." },
+      { id: "rx3", date: "Lunedì 08/03/2027", title: "4ª Ricetta: 3ª Penna da 5 mg (AIC 050357514)", note: "Esenzione 013 • Nota AIFA 100 • Canale DPC. Inizio 12/03/2027." },
+      { id: "rx4", date: "Lunedì 05/04/2027", title: "5ª Ricetta: 4ª Penna da 5 mg (AIC 050357514)", note: "Prenotare anche esami ematochimici e urine di controllo per la visita diabetologica. Inizio 09/04/2027." },
+      { id: "rx5", date: "Lunedì 03/05/2027", title: "6ª Ricetta: 5ª Penna da 5 mg + Rinnovo PT", note: "Ultima penna del PT corrente + prenotare visita Dott.ssa Finocchiaro per rinnovo Piano Terapeutico entro il 30/05/2027." }
+    ];
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.remove("active"); });
+      document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.remove("active"); });
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function getDoseState() {
+      const saved = JSON.parse(localStorage.getItem("mj_doses_v1") || "null");
+      if (saved) return saved;
+      const init = {};
+      SCHEDULE_24.forEach(function(d) {
+        if (d.defaultDone) init[d.n] = { done: true, site: d.defaultSite || "Addome Sinistro" };
+      });
+      localStorage.setItem("mj_doses_v1", JSON.stringify(init));
+      return init;
+    }
+
+    function toggleDose(n) {
+      const state = getDoseState();
+      if (state[n] && state[n].done) {
+        delete state[n];
+      } else {
+        const site = document.getElementById("site-select").value;
+        state[n] = { done: true, site: site };
+      }
+      localStorage.setItem("mj_doses_v1", JSON.stringify(state));
+      renderDoses();
+    }
+
+    function renderDoses() {
+      const state = getDoseState();
+      let doneCount = 0;
+      let nextDoseObj = null;
+      let lastSite = null;
+
+      const html = SCHEDULE_24.map(function(d) {
+        const st = state[d.n];
+        const isDone = !!(st && st.done);
+        if (isDone) {
+          doneCount++;
+          lastSite = st.site;
+        } else if (!nextDoseObj) {
+          nextDoseObj = d;
+        }
+        const pill = d.dose === "2,5 mg" ? '<span class="pill-25">2,5 mg</span>' : '<span class="pill-50">5 mg</span>';
+        const siteTxt = isDone ? (" • Sede: " + st.site) : "";
+        return '<div class="dose-row ' + (isDone ? 'completed' : '') + '">' +
+          '<div><div class="dose-title">Dose #' + d.n + ' — Ven ' + d.date + ' ' + pill + '</div>' +
+          '<div class="dose-meta">' + d.pen + siteTxt + '</div></div>' +
+          '<button class="btn-sm no-print ' + (isDone ? 'done' : '') + '" onclick="toggleDose(' + d.n + ')">' + (isDone ? '✅ Fatta' : 'Segna') + '</button>' +
+          '</div>';
+      }).join("");
+
+      document.getElementById("doses-list").innerHTML = html;
+      document.getElementById("hdr-progress").textContent = doneCount + " / 24 Dosi";
+      document.getElementById("kpi-next-dose").textContent = nextDoseObj ? ("#" + nextDoseObj.n + " (" + nextDoseObj.date.slice(0, 5) + ")") : "Completato";
+
+      const nextSiteIdx = lastSite ? ((SITES.indexOf(lastSite) + 1) % SITES.length) : 0;
+      const suggestedSite = SITES[nextSiteIdx];
+      document.getElementById("kpi-next-site").textContent = suggestedSite.replace(" Sinistro", " Sx").replace(" Destro", " Dx").replace(" Sinistra", " Sx").replace(" Destra", " Dx");
+      document.getElementById("site-select").value = suggestedSite;
+    }
+
+    function getWeights() {
+      const saved = JSON.parse(localStorage.getItem("mj_weights_v1") || "null");
+      if (saved && saved.length) return saved;
+      const init = [{ date: "2026-12-14", weight: 126.0, waist: "", note: "Controllo diabetologico Dott.ssa Finocchiaro (BMI 36,1)" }];
+      localStorage.setItem("mj_weights_v1", JSON.stringify(init));
+      return init;
+    }
+
+    function addWeightEntry() {
+      const date = document.getElementById("w-date").value || new Date().toISOString().slice(0, 10);
+      const weight = parseFloat(document.getElementById("w-val").value);
+      const waist = document.getElementById("w-waist").value.trim();
+      const note = document.getElementById("w-note").value.trim();
+      if (!weight || weight < 40 || weight > 250) return alert("Inserisci un peso valido in kg.");
+      const list = getWeights();
+      list.push({ date: date, weight: weight, waist: waist, note: note });
+      list.sort(function(a, b) { return a.date.localeCompare(b.date); });
+      localStorage.setItem("mj_weights_v1", JSON.stringify(list));
+      document.getElementById("w-val").value = "";
+      document.getElementById("w-waist").value = "";
+      document.getElementById("w-note").value = "";
+      renderWeights();
+    }
+
+    function deleteWeight(idx) {
+      const list = getWeights();
+      if (list.length <= 1) return alert("Mantieni almeno il peso iniziale di riferimento.");
+      list.splice(idx, 1);
+      localStorage.setItem("mj_weights_v1", JSON.stringify(list));
+      renderWeights();
+    }
+
+    function drawWeightChart(list) {
+      const cv = document.getElementById("weight-chart");
+      const ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      if (list.length < 2) {
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "14px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Inserisci la prossima pesata settimanale per vedere il grafico", cv.width / 2, cv.height / 2);
+        return;
+      }
+      const vals = list.map(function(x) { return x.weight; });
+      const minV = Math.min.apply(null, vals) - 1;
+      const maxV = Math.max.apply(null, vals) + 1;
+      const span = Math.max(2, maxV - minV);
+      const padX = 28, padY = 22;
+      const w = cv.width - padX * 2, h = cv.height - padY * 2;
+
+      ctx.strokeStyle = "#34d399";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      list.forEach(function(item, i) {
+        const x = padX + (i / (list.length - 1)) * w;
+        const y = padY + h - ((item.weight - minV) / span) * h;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "center";
+      list.forEach(function(item, i) {
+        const x = padX + (i / (list.length - 1)) * w;
+        const y = padY + h - ((item.weight - minV) / span) * h;
+        ctx.beginPath();
+        ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillText(item.weight.toFixed(1), x, Math.max(14, y - 8));
+      });
+    }
+
+    function renderWeights() {
+      const list = getWeights();
+      const latest = list[list.length - 1];
+      const diff = (latest.weight - START_WEIGHT).toFixed(1);
+      document.getElementById("kpi-cur-w").textContent = latest.weight.toFixed(1).replace(".", ",") + " kg";
+      document.getElementById("kpi-diff-w").textContent = (diff > 0 ? "+" : "") + diff.replace(".", ",") + " kg";
+      drawWeightChart(list);
+
+      const rev = list.slice().reverse();
+      document.getElementById("weight-history").innerHTML = rev.map(function(item, rIdx) {
+        const origIdx = list.length - 1 - rIdx;
+        const dIt = item.date.split("-").reverse().join("/");
+        const wStr = item.waist ? (" • Vita: " + item.waist + " cm") : "";
+        const nStr = item.note ? ("<br><span style='color:#94a3b8;font-size:0.75rem;'>" + item.note + "</span>") : "";
+        return '<div class="log-item"><div><strong>' + dIt + '</strong> — <strong>' + item.weight.toFixed(1).replace(".", ",") + ' kg</strong>' + wStr + nStr + '</div>' +
+          (origIdx > 0 ? '<button class="btn-sm no-print" onclick="deleteWeight(' + origIdx + ')">🗑️</button>' : '') + '</div>';
+      }).join("");
+    }
+
+    function getRxState() {
+      const saved = JSON.parse(localStorage.getItem("mj_rx_v1") || "null");
+      if (saved) return saved;
+      const init = { rx0: true };
+      localStorage.setItem("mj_rx_v1", JSON.stringify(init));
+      return init;
+    }
+
+    function toggleRx(id) {
+      const st = getRxState();
+      st[id] = !st[id];
+      localStorage.setItem("mj_rx_v1", JSON.stringify(st));
+      renderRx();
+    }
+
+    function renderRx() {
+      const st = getRxState();
+      document.getElementById("rx-list").innerHTML = RX_DATES.map(function(r) {
+        const done = !!st[r.id];
+        return '<div class="rx-card ' + (done ? 'done' : '') + '">' +
+          '<div class="rx-head"><span>📅 ' + r.date + '</span>' +
+          '<button class="btn-sm no-print ' + (done ? 'done' : '') + '" onclick="toggleRx(\'' + r.id + '\')">' + (done ? '✅ Richiesta' : 'Segna') + '</button></div>' +
+          '<div><strong>' + r.title + '</strong></div>' +
+          '<div style="color:#cbd5e1;font-size:0.78rem;margin-top:3px;">' + r.note + '</div></div>';
+      }).join("");
+    }
+
+    function copyRxCodes() {
+      const txt = "Richiesta ricetta SSN: MOUNJARO 5 mg 1 KwikPen (AIC 050357514) - Posologia: 1 somministrazione/settimana - Esenzione: 013 - Nota AIFA: 100 - Canale distributivo: DPC (Piano Terapeutico Dott.ssa Sara Finocchiaro del 14/12/2026).";
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(function() { alert("✅ Testo con codici AIC, Esenzione 013, Nota 100 e DPC copiato negli appunti!"); });
+      } else {
+        prompt("Copia questo testo:", txt);
+      }
+    }
+
+    document.getElementById("w-date").value = new Date().toISOString().slice(0, 10);
+    renderDoses();
+    renderWeights();
+    renderRx();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function() {});
+  </script>
+</body>
+</html>
