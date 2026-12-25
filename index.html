@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b192c" />
-  <title>MounjaroTrack — Diario Terapeutico Personale</title>
+  <title>MounjaroTrack — Concetto Andrea Lombardo</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
@@ -24,9 +24,9 @@
       backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
       padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
     }
-    .brand { font-weight: 800; font-size: 1.08rem; }
+    .brand { font-weight: 800; font-size: 1.06rem; }
     .brand span { color: var(--accent); }
-    .sub-brand { display: block; font-size: 0.72rem; color: var(--gold); font-weight: 600; }
+    .sub-brand { display: block; font-size: 0.71rem; color: var(--gold); font-weight: 600; }
     .badge-pt {
       background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.4);
       color: var(--success); border-radius: 10px; padding: 6px 10px; font-size: 0.74rem; font-weight: 700;
@@ -41,17 +41,15 @@
     h2 { margin: 0 0 6px; font-size: 1.08rem; }
     p.sub { margin: 0 0 12px; color: #cbd5e1; font-size: 0.83rem; }
     label { display: block; font-size: 0.77rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-    select, input[type="number"], input[type="text"], input[type="date"], textarea {
+    select, input[type="number"], input[type="text"], input[type="date"] {
       width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
       border-radius: 12px; padding: 10px 12px; font-size: 0.92rem; font-family: inherit; margin-bottom: 10px;
     }
-    textarea { min-height: 64px; resize: vertical; }
-    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; }
     .kpi-lbl { font-size: 0.73rem; color: #94a3b8; font-weight: 600; }
-    .kpi-val { font-size: 1.08rem; font-weight: 800; color: var(--gold); margin-top: 2px; }
+    .kpi-val { font-size: 1.06rem; font-weight: 800; color: var(--gold); margin-top: 2px; }
     .btn-primary {
       width: 100%; padding: 13px; border: none; border-radius: 12px;
       background: linear-gradient(135deg, var(--accent), var(--success));
@@ -60,11 +58,11 @@
     .btn-gold {
       width: 100%; padding: 12px; border: none; border-radius: 12px;
       background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #1c1003; font-weight: 800; font-size: 0.92rem; cursor: pointer; margin-bottom: 8px;
+      color: #1c1003; font-weight: 800; font-size: 0.9rem; cursor: pointer; margin-bottom: 10px;
     }
     .btn-sm {
       background: var(--surface2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 9px; padding: 6px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      border-radius: 9px; padding: 6px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer; flex-shrink: 0;
     }
     .btn-sm.done { background: rgba(52, 211, 153, 0.18); border-color: var(--success); color: var(--success); }
     .dose-row {
@@ -81,9 +79,13 @@
       background: var(--bg); border-left: 4px solid var(--gold); border-radius: 12px;
       padding: 11px 13px; margin-bottom: 9px; font-size: 0.84rem;
     }
-    .rx-card.done { border-left-color: var(--success); opacity: 0.8; }
-    .rx-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+    .rx-card.done { border-left-color: var(--success); opacity: 0.85; }
+    .rx-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: var(--gold); margin-bottom: 4px; gap: 8px; }
     .rx-card.done .rx-head { color: var(--success); }
+    .aic-tag {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      border-radius: 6px; padding: 1px 6px; font-size: 0.73rem; font-weight: 700; margin-top: 3px;
+    }
     canvas#weight-chart { width: 100%; height: 110px; display: block; background: var(--bg); border-radius: 12px; border: 1px solid var(--border); margin-bottom: 10px; }
     .log-item {
       background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
@@ -91,8 +93,8 @@
       display: flex; justify-content: space-between; align-items: center;
     }
     .warn-note {
-      font-size: 0.75rem; color: #94a3b8; background: rgba(15, 34, 61, 0.8);
-      border-radius: 10px; padding: 9px 11px; margin-top: 8px;
+      font-size: 0.76rem; color: #cbd5e1; background: rgba(15, 34, 61, 0.85);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 10px;
     }
     nav.bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
@@ -119,25 +121,25 @@
   <header>
     <div>
       <div class="brand">💉 Mounjaro<span>Track</span></div>
-      <span class="sub-brand">Piano Terapeutico AIFA 100 • 14/12/2026 – 30/05/2027</span>
+      <span class="sub-brand">Concetto Andrea Lombardo • PT AIFA 100 (14/12/2026 – 30/05/2027)</span>
     </div>
-    <div class="badge-pt" id="hdr-progress">0 / 24 Dosi</div>
+    <div class="badge-pt" id="hdr-progress">2 / 24 Dosi</div>
   </header>
 
   <main>
-    <!-- TAB 1: INIEZIONI & ROTAZIONE SEDI -->
+    <!-- TAB 1: 24 INIEZIONI SETTIMANALI (OGNI VENERDI) -->
     <section id="tab-doses" class="tab-panel active">
       <div class="card">
-        <h2>💉 Diario Somministrazioni (Venerdì)</h2>
-        <p class="sub">Registra ogni iniezione settimanale e ruota la sede per proteggere la cute.</p>
+        <h2>💉 Diario 24 Somministrazioni (Ogni Venerdì)</h2>
+        <p class="sub">1ª Penna (2,5 mg • AIC 050357490) + 5 Penne (5 mg • AIC 050357514). Ruota la sede ad ogni iniezione.</p>
 
         <div class="kpi-grid">
           <div class="kpi"><div class="kpi-lbl">Prossima Dose</div><div class="kpi-val" id="kpi-next-dose">--</div></div>
-          <div class="kpi"><div class="kpi-lbl">Sede Consigliata</div><div class="kpi-val" id="kpi-next-site">Addome Sx</div></div>
+          <div class="kpi"><div class="kpi-lbl">Sede Consigliata</div><div class="kpi-val" id="kpi-next-site">Coscia Sx</div></div>
         </div>
 
         <div class="no-print" style="margin-bottom:10px;">
-          <label>Seleziona sede per la prossima registrazione:</label>
+          <label>Sede di iniezione per la prossima registrazione:</label>
           <select id="site-select">
             <option value="Addome Sinistro">Addome Sinistro (a ≥5 cm dall'ombelico)</option>
             <option value="Addome Destro">Addome Destro (a ≥5 cm dall'ombelico)</option>
@@ -155,8 +157,8 @@
     <!-- TAB 2: PESO, GIROVITA & TOLLERABILITÀ -->
     <section id="tab-weight" class="tab-panel">
       <div class="card">
-        <h2>⚖️ Monitoraggio Peso, Vita & Sintomi</h2>
-        <p class="sub">Riferimento visita 14/12/2026: <strong>126,0 kg</strong> (Altezza 187 cm • BMI 36,1). Pesati una volta a settimana al mattino.</p>
+        <h2>⚖️ Monitoraggio Peso, Vita & Tollerabilità</h2>
+        <p class="sub">Riferimento visita Dott.ssa Finocchiaro (14/12/2026): <strong>126,0 kg</strong> (187 cm • BMI 36,1). Pesata consigliata 1 volta a settimana.</p>
 
         <div class="kpi-grid">
           <div class="kpi"><div class="kpi-lbl">Ultimo Peso</div><div class="kpi-val" id="kpi-cur-w">126,0 kg</div></div>
@@ -181,8 +183,8 @@
             </div>
           </div>
 
-          <label>Tollerabilità / Sintomi GI / Glicemia (opzionale)</label>
-          <input id="w-note" type="text" placeholder="Es. Buona tolleranza, sazietà regolare, glicemia digiuno 112..." />
+          <label>Note (tollerabilità, sazietà, glicemia a digiuno...)</label>
+          <input id="w-note" type="text" placeholder="Es. Buona tolleranza, nessuna nausea, glicemia 115..." />
 
           <button class="btn-primary" onclick="addWeightEntry()">💾 Salva Misurazione Settimanale</button>
         </div>
@@ -191,31 +193,33 @@
       </div>
     </section>
 
-    <!-- TAB 3: RICETTE DOTT.SSA CANTONE & REPORT VISITA -->
+    <!-- TAB 3: RICETTE DOTT.SSA CANTONE & REPORT -->
     <section id="tab-rx" class="tab-panel">
       <div class="card">
-        <h2>📋 Scadenzario Ricette & Piano Terapeutico</h2>
-        <p class="sub">Richieste al MMG <strong>Dott.ssa Alessandra Cantone</strong> (Esenzione <strong>013</strong> • Nota AIFA <strong>100</strong> • Canale <strong>DPC</strong>).</p>
+        <h2>📋 Promemoria Richiesta Ricette — MMG Dott.ssa Cantone</h2>
+        <p class="sub">Assistito: <strong>Concetto Andrea Lombardo</strong> • Esenzione: <strong>013</strong> • Nota AIFA: <strong>100</strong> • Canale: <strong>DPC Sicilia</strong> (ticket 2,00 €/penna).</p>
 
-        <button class="btn-gold no-print" onclick="copyRxCodes()">📋 Copia Codici Ricetta Mounjaro 5 mg (AIC 050357514)</button>
+        <button class="btn-gold no-print" onclick="copyRxMessage()">📋 Copia Richiesta Ricetta Mounjaro 5 mg (AIC 050357514)</button>
 
         <div id="rx-list"></div>
 
         <div style="margin-top:14px;" class="no-print">
-          <button class="btn-primary" onclick="window.print()">🖨️ Stampa / Salva PDF Report per Visita Diabetologica</button>
+          <button class="btn-primary" onclick="window.print()">🖨️ Stampa / Salva PDF Scheda Completa</button>
         </div>
 
         <div class="warn-note">
-          <strong>Promemoria Clinico:</strong> Questo diario è uno strumento personale di organizzazione. In caso di nausea/vomito persistente o dolore addominale intenso e continuo, contatta subito la <strong>Dott.ssa Sara Finocchiaro</strong> o il medico curante.
+          <strong>Note pratiche:</strong><br>
+          • <strong>Cambio dosaggio dell'11 gennaio 2027:</strong> Allegare/mostrare alla Dott.ssa Cantone il referto della Dott.ssa Finocchiaro del 14/12/2026 che dispone il passaggio da 2,5 mg a 5 mg (AIC 050357514) dopo le prime 4 settimane.<br>
+          • <strong>Rinnovo Piano Terapeutico (entro il 30/05/2027):</strong> La 6ª penna copre fino a venerdì 28 maggio 2027; prenotare la visita di controllo diabetologico con gli esami prescritti tra fine aprile e la prima metà di maggio 2027.
         </div>
       </div>
     </section>
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('doses', this)"><span class="ico">💉</span>Iniezioni</button>
+    <button class="nav-btn active" onclick="switchTab('doses', this)"><span class="ico">💉</span>24 Dosi</button>
     <button class="nav-btn" onclick="switchTab('weight', this)"><span class="ico">⚖️</span>Peso & Vita</button>
-    <button class="nav-btn" onclick="switchTab('rx', this)"><span class="ico">📋</span>Ricette & PT</button>
+    <button class="nav-btn" onclick="switchTab('rx', this)"><span class="ico">📋</span>Ricette MMG</button>
   </nav>
 
   <script>
@@ -223,39 +227,39 @@
     const SITES = ["Addome Sinistro", "Addome Destro", "Coscia Sinistra", "Coscia Destra", "Braccio Sinistro", "Braccio Destro"];
 
     const SCHEDULE_24 = [
-      { n: 1, date: "18/12/2026", dose: "2,5 mg", pen: "Penna 1 (2,5 mg) • Dose 1/4", defaultDone: true, defaultSite: "Addome Sinistro" },
-      { n: 2, date: "25/12/2026", dose: "2,5 mg", pen: "Penna 1 (2,5 mg) • Dose 2/4" },
-      { n: 3, date: "01/01/2027", dose: "2,5 mg", pen: "Penna 1 (2,5 mg) • Dose 3/4" },
-      { n: 4, date: "08/01/2027", dose: "2,5 mg", pen: "Penna 1 (2,5 mg) • Dose 4/4 (Ultima 2,5 mg)" },
-      { n: 5, date: "15/01/2027", dose: "5 mg", pen: "Penna 1 (5 mg) • Dose 1/4" },
-      { n: 6, date: "22/01/2027", dose: "5 mg", pen: "Penna 1 (5 mg) • Dose 2/4" },
-      { n: 7, date: "29/01/2027", dose: "5 mg", pen: "Penna 1 (5 mg) • Dose 3/4" },
-      { n: 8, date: "05/02/2027", dose: "5 mg", pen: "Penna 1 (5 mg) • Dose 4/4" },
-      { n: 9, date: "12/02/2027", dose: "5 mg", pen: "Penna 2 (5 mg) • Dose 1/4" },
-      { n: 10, date: "19/02/2027", dose: "5 mg", pen: "Penna 2 (5 mg) • Dose 2/4" },
-      { n: 11, date: "26/02/2027", dose: "5 mg", pen: "Penna 2 (5 mg) • Dose 3/4" },
-      { n: 12, date: "05/03/2027", dose: "5 mg", pen: "Penna 2 (5 mg) • Dose 4/4" },
-      { n: 13, date: "12/03/2027", dose: "5 mg", pen: "Penna 3 (5 mg) • Dose 1/4" },
-      { n: 14, date: "19/03/2027", dose: "5 mg", pen: "Penna 3 (5 mg) • Dose 2/4" },
-      { n: 15, date: "26/03/2027", dose: "5 mg", pen: "Penna 3 (5 mg) • Dose 3/4" },
-      { n: 16, date: "02/04/2027", dose: "5 mg", pen: "Penna 3 (5 mg) • Dose 4/4" },
-      { n: 17, date: "09/04/2027", dose: "5 mg", pen: "Penna 4 (5 mg) • Dose 1/4" },
-      { n: 18, date: "16/04/2027", dose: "5 mg", pen: "Penna 4 (5 mg) • Dose 2/4" },
-      { n: 19, date: "23/04/2027", dose: "5 mg", pen: "Penna 4 (5 mg) • Dose 3/4" },
-      { n: 20, date: "30/04/2027", dose: "5 mg", pen: "Penna 4 (5 mg) • Dose 4/4" },
-      { n: 21, date: "07/05/2027", dose: "5 mg", pen: "Penna 5 (5 mg) • Dose 1/4" },
-      { n: 22, date: "14/05/2027", dose: "5 mg", pen: "Penna 5 (5 mg) • Dose 2/4" },
-      { n: 23, date: "21/05/2027", dose: "5 mg", pen: "Penna 5 (5 mg) • Dose 3/4" },
-      { n: 24, date: "28/05/2027", dose: "5 mg", pen: "Penna 5 (5 mg) • Dose 4/4 (Fine PT 30/05)" }
+      { n: 1, date: "18/12/2026", dose: "2,5 mg", aic: "050357490", pen: "1ª Penna (2,5 mg) • Dose 1/4", defaultDone: true, defaultSite: "Addome Sinistro" },
+      { n: 2, date: "25/12/2026", dose: "2,5 mg", aic: "050357490", pen: "1ª Penna (2,5 mg) • Dose 2/4", defaultDone: true, defaultSite: "Addome Destro" },
+      { n: 3, date: "01/01/2027", dose: "2,5 mg", aic: "050357490", pen: "1ª Penna (2,5 mg) • Dose 3/4" },
+      { n: 4, date: "08/01/2027", dose: "2,5 mg", aic: "050357490", pen: "1ª Penna (2,5 mg) • Dose 4/4 (Ultima 2,5 mg)" },
+      { n: 5, date: "15/01/2027", dose: "5 mg", aic: "050357514", pen: "2ª Penna (1ª da 5 mg) • Dose 1/4" },
+      { n: 6, date: "22/01/2027", dose: "5 mg", aic: "050357514", pen: "2ª Penna (1ª da 5 mg) • Dose 2/4" },
+      { n: 7, date: "29/01/2027", dose: "5 mg", aic: "050357514", pen: "2ª Penna (1ª da 5 mg) • Dose 3/4" },
+      { n: 8, date: "05/02/2027", dose: "5 mg", aic: "050357514", pen: "2ª Penna (1ª da 5 mg) • Dose 4/4" },
+      { n: 9, date: "12/02/2027", dose: "5 mg", aic: "050357514", pen: "3ª Penna (2ª da 5 mg) • Dose 1/4" },
+      { n: 10, date: "19/02/2027", dose: "5 mg", aic: "050357514", pen: "3ª Penna (2ª da 5 mg) • Dose 2/4" },
+      { n: 11, date: "26/02/2027", dose: "5 mg", aic: "050357514", pen: "3ª Penna (2ª da 5 mg) • Dose 3/4" },
+      { n: 12, date: "05/03/2027", dose: "5 mg", aic: "050357514", pen: "3ª Penna (2ª da 5 mg) • Dose 4/4" },
+      { n: 13, date: "12/03/2027", dose: "5 mg", aic: "050357514", pen: "4ª Penna (3ª da 5 mg) • Dose 1/4" },
+      { n: 14, date: "19/03/2027", dose: "5 mg", aic: "050357514", pen: "4ª Penna (3ª da 5 mg) • Dose 2/4" },
+      { n: 15, date: "26/03/2027", dose: "5 mg", aic: "050357514", pen: "4ª Penna (3ª da 5 mg) • Dose 3/4" },
+      { n: 16, date: "02/04/2027", dose: "5 mg", aic: "050357514", pen: "4ª Penna (3ª da 5 mg) • Dose 4/4" },
+      { n: 17, date: "09/04/2027", dose: "5 mg", aic: "050357514", pen: "5ª Penna (4ª da 5 mg) • Dose 1/4" },
+      { n: 18, date: "16/04/2027", dose: "5 mg", aic: "050357514", pen: "5ª Penna (4ª da 5 mg) • Dose 2/4" },
+      { n: 19, date: "23/04/2027", dose: "5 mg", aic: "050357514", pen: "5ª Penna (4ª da 5 mg) • Dose 3/4" },
+      { n: 20, date: "30/04/2027", dose: "5 mg", aic: "050357514", pen: "5ª Penna (4ª da 5 mg) • Dose 4/4" },
+      { n: 21, date: "07/05/2027", dose: "5 mg", aic: "050357514", pen: "6ª Penna (5ª da 5 mg) • Dose 1/4" },
+      { n: 22, date: "14/05/2027", dose: "5 mg", aic: "050357514", pen: "6ª Penna (5ª da 5 mg) • Dose 2/4" },
+      { n: 23, date: "21/05/2027", dose: "5 mg", aic: "050357514", pen: "6ª Penna (5ª da 5 mg) • Dose 3/4" },
+      { n: 24, date: "28/05/2027", dose: "5 mg", aic: "050357514", pen: "6ª Penna (5ª da 5 mg) • Dose 4/4 (Scadenza PT 30/05)" }
     ];
 
     const RX_DATES = [
-      { id: "rx0", date: "15/12/2026", title: "1ª Ricetta: Mounjaro 2,5 mg (AIC 050357490)", note: "Già ritirata e avviata il 18/12/2026.", defaultDone: true },
-      { id: "rx1", date: "Lunedì 11/01/2027", title: "2ª Ricetta: 1ª Penna da 5 mg (AIC 050357514)", note: "Allegare referto Dott.ssa Finocchiaro del 14/12/2026 per passaggio da 2,5 mg a 5 mg. Inizio 15/01/2027." },
-      { id: "rx2", date: "Lunedì 08/02/2027", title: "3ª Ricetta: 2ª Penna da 5 mg (AIC 050357514)", note: "Esenzione 013 • Nota AIFA 100 • Canale DPC. Inizio 12/02/2027." },
-      { id: "rx3", date: "Lunedì 08/03/2027", title: "4ª Ricetta: 3ª Penna da 5 mg (AIC 050357514)", note: "Esenzione 013 • Nota AIFA 100 • Canale DPC. Inizio 12/03/2027." },
-      { id: "rx4", date: "Lunedì 05/04/2027", title: "5ª Ricetta: 4ª Penna da 5 mg (AIC 050357514)", note: "Prenotare anche esami ematochimici e urine di controllo per la visita diabetologica. Inizio 09/04/2027." },
-      { id: "rx5", date: "Lunedì 03/05/2027", title: "6ª Ricetta: 5ª Penna da 5 mg + Rinnovo PT", note: "Ultima penna del PT corrente + prenotare visita Dott.ssa Finocchiaro per rinnovo Piano Terapeutico entro il 30/05/2027." }
+      { id: "rx1", date: "Già emessa il 14/12/2026", pen: "1ª Penna — Mounjaro 2,5 mg", aic: "AIC: 050357490 • NRE: 1901A4010099414", note: "Iniezioni: 18 dic, 25 dic 2026 • 01 gen, 08 gen 2027.", defaultDone: true },
+      { id: "rx2", date: "Lunedì 11 gennaio 2027", pen: "2ª Penna (1ª da 5 mg) — Mounjaro 5 mg", aic: "AIC: 050357514 • Esenzione 013 • Nota 100 • DPC Sicilia", note: "Allegare referto Dott.ssa Finocchiaro del 14/12/2026 per passaggio da 2,5 mg a 5 mg. Iniezioni: 15 gen, 22 gen, 29 gen, 05 feb 2027." },
+      { id: "rx3", date: "Lunedì 8 febbraio 2027", pen: "3ª Penna (2ª da 5 mg) — Mounjaro 5 mg", aic: "AIC: 050357514 • Esenzione 013 • Nota 100 • DPC Sicilia", note: "Iniezioni: 12 feb, 19 feb, 26 feb, 05 mar 2027." },
+      { id: "rx4", date: "Lunedì 8 marzo 2027", pen: "4ª Penna (3ª da 5 mg) — Mounjaro 5 mg", aic: "AIC: 050357514 • Esenzione 013 • Nota 100 • DPC Sicilia", note: "Iniezioni: 12 mar, 19 mar, 26 mar, 02 apr 2027." },
+      { id: "rx5", date: "Lunedì 5 aprile 2027", pen: "5ª Penna (4ª da 5 mg) — Mounjaro 5 mg", aic: "AIC: 050357514 • Esenzione 013 • Nota 100 • DPC Sicilia", note: "Iniezioni: 09 apr, 16 apr, 23 apr, 30 apr 2027. Prenotare esami di controllo." },
+      { id: "rx6", date: "Lunedì 3 maggio 2027", pen: "6ª Penna (5ª da 5 mg) — Mounjaro 5 mg", aic: "AIC: 050357514 • Esenzione 013 • Nota 100 • DPC Sicilia", note: "Iniezioni: 07 mag, 14 mag, 21 mag, 28 mag 2027. Prenotare visita diabetologica per rinnovo PT entro il 30/05/2027." }
     ];
 
     function switchTab(name, btn) {
@@ -266,13 +270,13 @@
     }
 
     function getDoseState() {
-      const saved = JSON.parse(localStorage.getItem("mj_doses_v1") || "null");
+      const saved = JSON.parse(localStorage.getItem("mj_doses_v2") || "null");
       if (saved) return saved;
       const init = {};
       SCHEDULE_24.forEach(function(d) {
         if (d.defaultDone) init[d.n] = { done: true, site: d.defaultSite || "Addome Sinistro" };
       });
-      localStorage.setItem("mj_doses_v1", JSON.stringify(init));
+      localStorage.setItem("mj_doses_v2", JSON.stringify(init));
       return init;
     }
 
@@ -284,7 +288,7 @@
         const site = document.getElementById("site-select").value;
         state[n] = { done: true, site: site };
       }
-      localStorage.setItem("mj_doses_v1", JSON.stringify(state));
+      localStorage.setItem("mj_doses_v2", JSON.stringify(state));
       renderDoses();
     }
 
@@ -307,7 +311,7 @@
         const siteTxt = isDone ? (" • Sede: " + st.site) : "";
         return '<div class="dose-row ' + (isDone ? 'completed' : '') + '">' +
           '<div><div class="dose-title">Dose #' + d.n + ' — Ven ' + d.date + ' ' + pill + '</div>' +
-          '<div class="dose-meta">' + d.pen + siteTxt + '</div></div>' +
+          '<div class="dose-meta">' + d.pen + ' (AIC ' + d.aic + ')' + siteTxt + '</div></div>' +
           '<button class="btn-sm no-print ' + (isDone ? 'done' : '') + '" onclick="toggleDose(' + d.n + ')">' + (isDone ? '✅ Fatta' : 'Segna') + '</button>' +
           '</div>';
       }).join("");
@@ -323,10 +327,10 @@
     }
 
     function getWeights() {
-      const saved = JSON.parse(localStorage.getItem("mj_weights_v1") || "null");
+      const saved = JSON.parse(localStorage.getItem("mj_weights_v2") || "null");
       if (saved && saved.length) return saved;
-      const init = [{ date: "2026-12-14", weight: 126.0, waist: "", note: "Controllo diabetologico Dott.ssa Finocchiaro (BMI 36,1)" }];
-      localStorage.setItem("mj_weights_v1", JSON.stringify(init));
+      const init = [{ date: "2026-12-14", weight: 126.0, waist: "", note: "Visita diabetologica Dott.ssa Finocchiaro (BMI 36,1)" }];
+      localStorage.setItem("mj_weights_v2", JSON.stringify(init));
       return init;
     }
 
@@ -339,7 +343,7 @@
       const list = getWeights();
       list.push({ date: date, weight: weight, waist: waist, note: note });
       list.sort(function(a, b) { return a.date.localeCompare(b.date); });
-      localStorage.setItem("mj_weights_v1", JSON.stringify(list));
+      localStorage.setItem("mj_weights_v2", JSON.stringify(list));
       document.getElementById("w-val").value = "";
       document.getElementById("w-waist").value = "";
       document.getElementById("w-note").value = "";
@@ -348,9 +352,9 @@
 
     function deleteWeight(idx) {
       const list = getWeights();
-      if (list.length <= 1) return alert("Mantieni almeno il peso iniziale di riferimento.");
+      if (list.length <= 1) return alert("Mantieni almeno il peso iniziale del 14/12/2026.");
       list.splice(idx, 1);
-      localStorage.setItem("mj_weights_v1", JSON.stringify(list));
+      localStorage.setItem("mj_weights_v2", JSON.stringify(list));
       renderWeights();
     }
 
@@ -416,17 +420,17 @@
     }
 
     function getRxState() {
-      const saved = JSON.parse(localStorage.getItem("mj_rx_v1") || "null");
+      const saved = JSON.parse(localStorage.getItem("mj_rx_v2") || "null");
       if (saved) return saved;
-      const init = { rx0: true };
-      localStorage.setItem("mj_rx_v1", JSON.stringify(init));
+      const init = { rx1: true };
+      localStorage.setItem("mj_rx_v2", JSON.stringify(init));
       return init;
     }
 
     function toggleRx(id) {
       const st = getRxState();
       st[id] = !st[id];
-      localStorage.setItem("mj_rx_v1", JSON.stringify(st));
+      localStorage.setItem("mj_rx_v2", JSON.stringify(st));
       renderRx();
     }
 
@@ -436,16 +440,17 @@
         const done = !!st[r.id];
         return '<div class="rx-card ' + (done ? 'done' : '') + '">' +
           '<div class="rx-head"><span>📅 ' + r.date + '</span>' +
-          '<button class="btn-sm no-print ' + (done ? 'done' : '') + '" onclick="toggleRx(\'' + r.id + '\')">' + (done ? '✅ Richiesta' : 'Segna') + '</button></div>' +
-          '<div><strong>' + r.title + '</strong></div>' +
-          '<div style="color:#cbd5e1;font-size:0.78rem;margin-top:3px;">' + r.note + '</div></div>';
+          '<button class="btn-sm no-print ' + (done ? 'done' : '') + '" onclick="toggleRx(\'' + r.id + '\')">' + (done ? '✅ Emessa' : 'Segna') + '</button></div>' +
+          '<div><strong>' + r.pen + '</strong></div>' +
+          '<div class="aic-tag">' + r.aic + '</div>' +
+          '<div style="color:#cbd5e1;font-size:0.78rem;margin-top:4px;">' + r.note + '</div></div>';
       }).join("");
     }
 
-    function copyRxCodes() {
-      const txt = "Richiesta ricetta SSN: MOUNJARO 5 mg 1 KwikPen (AIC 050357514) - Posologia: 1 somministrazione/settimana - Esenzione: 013 - Nota AIFA: 100 - Canale distributivo: DPC (Piano Terapeutico Dott.ssa Sara Finocchiaro del 14/12/2026).";
+    function copyRxMessage() {
+      const txt = "Buongiorno Dott.ssa Cantone, le chiedo gentilmente la ricetta SSN per: MOUNJARO 5 mg 1 KwikPen (AIC: 050357514) — Posologia: 1 somministrazione a settimana — Esenzione: 013 — Nota AIFA: 100 — Canale: DPC Sicilia (Piano Terapeutico Dott.ssa Sara Finocchiaro del 14/12/2026). Grazie mille, Concetto Andrea Lombardo.";
       if (navigator.clipboard) {
-        navigator.clipboard.writeText(txt).then(function() { alert("✅ Testo con codici AIC, Esenzione 013, Nota 100 e DPC copiato negli appunti!"); });
+        navigator.clipboard.writeText(txt).then(function() { alert("✅ Messaggio completo per la Dott.ssa Cantone copiato negli appunti!"); });
       } else {
         prompt("Copia questo testo:", txt);
       }
